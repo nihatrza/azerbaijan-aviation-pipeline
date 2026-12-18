@@ -266,7 +266,7 @@ The report features custom DAX measures, dynamic slicers and cross-filtering acr
 
 ### 📄 Page 1 · Overview & Network Coverage
 
-![Dashboard Page 1 – Overview](assets/page1_overview.png)
+![Dashboard Page 1 – Overview](assets/01_overview.png)
 
 - **Top KPI Strip:** Total Flights (**1,570**), Active Airlines (**32**), Destinations (**30** countries), Avg Arrival Delay (**7.4 min**), Avg Departure Delay (**6.0 min**).
 - **Destination Ranking:** Top destination cities led by **Istanbul (231 flights)**, **Moscow (175 flights)** and **Tbilisi (120 flights)**, followed by **Tel Aviv (91 flights)**.
@@ -275,7 +275,7 @@ The report features custom DAX measures, dynamic slicers and cross-filtering acr
 
 ### 📄 Page 2 · Operations & Fleet Analytics
 
-![Dashboard Page 2 – Operations](assets/page2_operations.png)
+![Dashboard Page 2 – Operations](assets/02_operations.png)
 
 - **Operational Performance:** Delayed Flights (**77**) alongside an **On-Time Arrival Rate of 91.35%**.
 - **Fleet Breakdown:** Operations by aircraft model, dominated by the narrow-body **Airbus A320 (494 flights)** and **Embraer 190 (216 flights)**.
