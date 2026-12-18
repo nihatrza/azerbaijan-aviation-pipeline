@@ -77,12 +77,15 @@ The pipeline continuously monitors flight operations, evaluating carrier perform
 
 | Metric | Value |
 |--------|------:|
-| ✈️ Total Flights Processed | **1,570+** |
-| 🏢 Active Airlines Monitored | **32 carriers** |
-| 🌍 Destination Reach | **30 countries / 37+ cities** |
-| ⏱️ On-Time Arrival Rate | **91.35%** |
-| 🛬 Average Arrival Delay | **7.4 min** |
-| 🛫 Average Departure Delay | **6.0 min** |
+| ✈️ Total Flights Processed | **3,135** |
+| 🏢 Active Airlines Monitored | **33 carriers** |
+| 🌍 Destination Reach | **30 countries** |
+| ⏱️ On-Time Arrival Rate | **86.89%** |
+| 🛬 Average Arrival Delay | **10.3 min** |
+| 🛫 Average Departure Delay | **9.6 min** |
+| Delayed Flights | **230** |
+
+> Dashboard snapshot: December 2026, with all slicers set to All. The recorded flight count grew from 1,570 to 3,135 (+99.68%). These are snapshot metrics, not live counters. Flight records include scheduled and expected operations, not only completed flights.
 
 ---
 
@@ -268,19 +271,23 @@ The report features custom DAX measures, dynamic slicers and cross-filtering acr
 
 ![Dashboard Page 1 – Overview](assets/01_overview.png)
 
-- **Top KPI Strip:** Total Flights (**1,570**), Active Airlines (**32**), Destinations (**30** countries), Avg Arrival Delay (**7.4 min**), Avg Departure Delay (**6.0 min**).
-- **Destination Ranking:** Top destination cities led by **Istanbul (231 flights)**, **Moscow (175 flights)** and **Tbilisi (120 flights)**, followed by **Tel Aviv (91 flights)**.
-- **Airline Share & Route Map:** Dominated by the national carrier **AZAL Azerbaijan (955 flights)**, alongside a geographic view of international destinations served from Azerbaijani airports.
-- **Daily Flight Trend:** Time-series of daily volume, fluctuating between **22 and 84 flights per day**.
+- **Top KPI Strip:** 3,135 flight records, 33 active airlines, 30 destination countries, 10.3 min average arrival delay and 9.6 min average departure delay.
+- **Destination Ranking:** Istanbul (439), Moscow (325), Tbilisi (231), Tel Aviv (166), Dubai (110) and Ankara (102).
+- **Airline Share & Route Map:** AZAL Azerbaijan leads with 1,899 flights (60.57%), followed by Turkish (201) and AJet (124). The map visualizes airport locations.
+- **Daily Flight Trend:** The displayed series reaches 84 flights per day and falls to 4 around November 22; the cause of this dip is not established by the dashboard.
 
 ### 📄 Page 2 · Operations & Fleet Analytics
 
 ![Dashboard Page 2 – Operations](assets/02_operations.png)
 
-- **Operational Performance:** Delayed Flights (**77**) alongside an **On-Time Arrival Rate of 91.35%**.
-- **Fleet Breakdown:** Operations by aircraft model, dominated by the narrow-body **Airbus A320 (494 flights)** and **Embraer 190 (216 flights)**.
-- **Terminal Operations:** Load balance across terminals, with **Terminal 1 handling 81.7% of departures (1,283 flights)**.
-- **Detailed Operations Log:** Tabular log with real-time flight status, callsigns and schedules.
+- **Operational Performance:** 230 delayed flights and a reported on-time arrival rate of 86.89%.
+- **Fleet Breakdown:** Airbus A320 (929), Embraer 190 (416), Airbus A319 (220), Boeing 737 (197) and Boeing 737-800 (165).
+- **Terminal Operations:** Terminal 1 accounts for 2,530 records (80.70%), followed by 2S (310), 2N (214) and 2 (81).
+- **Flight Status Distribution:** Expected (1,138), CheckIn (903), Departed (774), Unknown (304) and Canceled (4), as displayed. These categories sum to 3,123 rather than 3,135; the remaining 12 records require validation.
+- **Top Destination Airports:** IST (265), TBS (231), SAW (174), VKO (170) and TLV (166).
+- **Detailed Operations Log:** Flight number, airline, origin, destination, aircraft, scheduled departure (UTC) and status.
+
+> The on-time arrival rate is reported directly from Power BI. Its denominator and delay threshold must be verified in the actual DAX measures; it should not be inferred from the total flight count and delayed-flight KPI.
 
 <details>
 <summary><b>🧠 Example DAX Measures (illustrative)</b></summary>
@@ -313,13 +320,18 @@ DIVIDE (
 
 ## 🔍 Key Analytical Findings
 
-> Insights derived from the SQL queries in [`sql/analytical_queries.sql`](sql/analytical_queries.sql) *(based on the initial dataset sample; re-run the queries to refresh percentages for the full 1,570-flight dataset)*.
+> Findings from the December 2026 Power BI dashboard snapshot (3,135 flight records). Percentages below are calculated from the displayed total unless otherwise stated.
 
 | # | Finding | Detail |
 |:-:|---------|--------|
-| 1 | **Peak Departure Waves** | Two operational peaks: **Evening 16:00–18:00 UTC (28.85% of traffic)** and **Morning 03:00–05:00 UTC (20.33% of traffic)**. |
-| 2 | **Hub vs. Point-to-Point** | Flag carrier **AZAL** runs a classic **Hub & Spoke** network (37 cities, 22 countries), while foreign operators fly strictly **Point-to-Point** routes to their own hubs. |
-| 3 | **Route & Fleet Matching** | Short-haul regional routes (e.g. Tbilisi) rely on regional jets (**Embraer 190, 83% share**); high-density routes (Moscow, Tel Aviv) deploy wide-bodies (**Boeing 767-300**, **Boeing 787-8 Dreamliner**). |
+| 1 | **Dataset Growth** | Flight records increased from 1,570 to 3,135 (+99.68%). |
+| 2 | **Carrier Concentration** | AZAL Azerbaijan accounts for 1,899 records (60.57%). |
+| 3 | **Destination Concentration** | Istanbul, Moscow and Tbilisi account for 995 records (31.74%). |
+| 4 | **Fleet Utilization** | Airbus A320 leads with 929 records (29.63%), followed by Embraer 190 with 416 (13.27%). |
+| 5 | **Terminal Concentration** | Terminal 1 accounts for 2,530 records (80.70%). |
+| 6 | **Operational Performance** | Reported on-time arrival rate declined from 91.35% to 86.89%; average arrival and departure delays increased to 10.3 and 9.6 minutes respectively. |
+
+Earlier SQL findings about departure peaks, hub-and-spoke patterns and route-to-fleet matching require re-running [`sql/analytical_queries.sql`](sql/analytical_queries.sql) against the expanded dataset before publishing refreshed figures.
 
 <details>
 <summary><b>🧾 Sample query: departure peaks by hour (illustrative)</b></summary>
@@ -415,8 +427,8 @@ Open the Airflow UI at **http://localhost:8080** (default credentials: `airflow`
 ```text
 azerbaijan-aviation-pipeline/
 ├── assets/
-│   ├── page1_overview.png                  # Dashboard screenshot (Page 1)
-│   └── page2_operations.png                # Dashboard screenshot (Page 2)
+│   ├── 01_overview.png                  # Dashboard screenshot (Page 1)
+│   └── 02_operations.png                # Dashboard screenshot (Page 2)
 ├── dags/
 │   └── flight_etl_dag.py                   # Airflow DAG & Python ETL script
 ├── sql/
